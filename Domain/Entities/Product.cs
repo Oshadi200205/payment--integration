@@ -1,0 +1,23 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace Ecommerce.api.Domain.Entities
+{
+    public class Product
+    {
+        public int Id{ get; set; }
+        public string Name{ get; set; } =string.Empty;
+        public string Description{ get; set; } = string.Empty;
+        public double Price{ get; set; }
+        public int StockQuantity{ get; set; }
+        public bool IsActive{ get; set; }
+
+        public int? CategoryId{ get; set; }
+        //Navigation
+        public Category? Category{ get; set; }
+
+        public List<CartItem> CartItems{ get; set; } = new List<CartItem>();
+    }
+}
